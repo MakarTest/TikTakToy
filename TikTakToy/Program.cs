@@ -23,29 +23,26 @@
     // 1 - крестик, 2 - нолик
     private static void Main(string[] args)
     {
-        int[,] field = new int[4, 3];
+        int[,] field = new int[3, 3];
         int user = 1;
+        int row, col;
+
         print(field);
 
         Console.WriteLine();
-        Console.Write("Введите номер строки и столбца для хода (нумерация с 1)");
-        string[] s = Console.ReadLine().Split();
-        int row = Convert.ToInt32(s[0]) - 1, col = Convert.ToInt32(s[1]) - 1;
-        if (move(row, col, field, user))
+        
+        for (int turn = 0; turn < 9; turn++)
         {
+            do
+            {
+                Console.Write($"Введите номер строки и столбца для хода (нумерация с 1, ход {user})");
+                string[] s = Console.ReadLine().Split();
+                row = Convert.ToInt32(s[0]) - 1;
+                col = Convert.ToInt32(s[1]) - 1;
+            }
+            while (!move(row, col, field, user));
             print(field);
-            Console.Write("Введите номер строки и столбца для хода (нумерация с 1)");
-            s = Console.ReadLine().Split();
-            row = Convert.ToInt32(s[0]) - 1;
-            col = Convert.ToInt32(s[1]) - 1;
-            //if (user == 1)
-            //    user = 2;
-            //else 
-            //    user = 1;
             user = user == 1 ? 2 : 1;
-
-                move(row, col, field, user);
-            print(field);
         }
     }
 }
